@@ -23,8 +23,7 @@ export const botConfig = {
     // 5 = Competing
     activities: [
       {
-        name: "  ", // required by Discord API, not shown in the client
-        state: "200+ Members .gg/danishq",     // this is what people actually see
+        name: "200+ Members .gg/danishq", // required by Discord API, not shown in the client
         type: 3,               // Custom
       },
     ],
