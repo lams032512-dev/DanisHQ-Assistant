@@ -64,11 +64,11 @@ export default {
       await InteractionHelper.safeEditReply(interaction, {
         embeds: [
           successEmbed(
-            "Messages Purged",
+            .setColor('0xE98CB2')
+              "Messages Purged",
             `Deleted ${deletedCount} messages in ${channel}.`,
           ),
         ],
-        flags: MessageFlags.Ephemeral,
       });
 
       setTimeout(() => {
