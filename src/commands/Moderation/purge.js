@@ -64,7 +64,6 @@ export default {
       await InteractionHelper.safeEditReply(interaction, {
         embeds: [
           successEmbed(
-            .setColor('0xE98CB2')
               "Messages Purged",
             `Deleted ${deletedCount} messages in ${channel}.`,
           ),
