@@ -68,6 +68,7 @@ export default {
             `Deleted ${deletedCount} messages in ${channel}.`,
           ),
         ],
+        flags: MessageFlags.Ephemeral
       });
 
       setTimeout(() => {
