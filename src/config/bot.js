@@ -23,9 +23,8 @@ export const botConfig = {
     // 5 = Competing
     activities: [
       {
-        name: "Custom Status", // required by Discord API, not shown in the client
-        state: "Join DanisHQ Today! .gg/danishq",     // this is what people actually see
-        type: 4,               // Custom
+        name: "200+ Members .gg/danishq", // required by Discord API, not shown in the client
+        type: 3,               // Custom
       },
     ],
   },
