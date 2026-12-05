@@ -24,6 +24,7 @@ export const botConfig = {
     activities: [
       {
         name: "200+ Members .gg/danishq", // required by Discord API, not shown in the client
+        state: "200+ Members .gg/danishq",     // this is what people actually see
         type: 3,               // Custom
       },
     ],
