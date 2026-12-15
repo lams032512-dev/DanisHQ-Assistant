@@ -16,8 +16,8 @@ export default {
     .addSubcommand((sub) => sub.setName('disconnect').setDescription('Disconnect your Spotify account')),
 
   async execute(interaction, config, client) {
-    await interaction.deferReply({ flags: MessageFlags.Ephemeral });
     const action = interaction.options.getSubcommand();
+    await interaction.deferReply(action === 'playlists' ? {} : { flags: MessageFlags.Ephemeral });
 
     try {
       if (action === 'connect') {
