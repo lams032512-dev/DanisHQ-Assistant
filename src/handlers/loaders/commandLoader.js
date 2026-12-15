@@ -55,8 +55,17 @@ export async function loadCommands(client) {
     client.commands = new Collection();
     const commandsPath = path.join(__dirname, '../../commands');
     const commandFiles = await getAllFiles(commandsPath);
-    
+
+    // Keep the Spotify integration in the registration set when the bot is at Discord's limit.
+    commandFiles.sort((a, b) => {
+        const aSpotify = path.basename(a).toLowerCase() === 'spotify.js' ? 0 : 1;
+        const bSpotify = path.basename(b).toLowerCase() === 'spotify.js' ? 0 : 1;
+        return aSpotify - bSpotify || a.localeCompare(b);
+    });
+
+    const spotifyFileFound = commandFiles.some(file => path.basename(file).toLowerCase() === 'spotify.js');
     logger.info(`Found ${commandFiles.length} command files to load`);
+    logger.info(`Spotify command file detected: ${spotifyFileFound}`);
     
     const uniqueCommandNames = new Set();
     
@@ -117,6 +126,12 @@ export async function loadCommands(client) {
     }
     
     logger.info(`Loaded ${uniqueCommands.size} commands`);
+    logger.info(`Spotify command loaded into memory: ${client.commands.has('spotify')}`);
+    if (spotifyFileFound && !client.commands.has('spotify')) {
+        logger.error('Spotify command file was found but failed to register in the command collection. Check the import error above.');
+    } else if (!spotifyFileFound) {
+        logger.error(`Spotify command file was not found under ${commandsPath}. Check the deployed branch/build contents.`);
+    }
     return client.commands;
 }
 
@@ -251,6 +266,7 @@ async function registerGlobalCommands(client, clientId, commands, totalSubcomman
     logger.info('Command validation passed');
 
     const commandsToRegister = prepareCommandsForRegistration(commands);
+    logger.info(`Spotify included in Discord registration payload: ${commandsToRegister.some(command => command.name === 'spotify')}`);
 
     if (botConfig.commands?.deleteCommands) {
         logger.info('Clearing existing global commands before registration...');
